@@ -1,0 +1,153 @@
+@charset "UTF-8";
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    display: block;
+    text-decoration: none;
+    color: #000;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    padding: 0 24px;
+    background: rgba(255, 255, 255, .5);
+    z-index: 10;
+
+}
+
+.hamburger {
+    font-size: 35px;
+}
+
+.side-nav {
+    width: 40%;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 100%;
+    background: #fff;
+}
+
+#navToggle {
+    display: none;
+}
+
+#navToggle:checked~.side-nav {
+    transform: translateX(-100%);
+}
+
+main {
+
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: pink;
+} /* video-box*/
+        .video-box {
+            width:100%;
+            max-width: 100%;
+            /*
+
+            높이+ overflow hidden:원하는 높이에서 자름
+            height:200px;
+            overflow:hidden;
+            aspect-ratio: 가로세로비율 고정 >>가로 크기에 ~~
+            */
+        }
+        .video-box video{
+            width: 100%;
+            max-width: 100%;
+            object-fit: cover;
+        }
+
+        /* porfolio-box */
+        .portfolio-box {
+            width:100%;
+        }
+        .portfolio-box .photo-list{
+            display: flex;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgb(0, 0, 0, .8)
+        }
+        .modal:target{
+            display: flex;
+        }
+        .modal-content {
+            position: relative;
+            padding: 40px;
+            background: #fff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .modal:target .modal-content:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .close-btn{
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 22px;
+            font-weight: bold;
+
+        }
+        /* slide-box */
+
+        .slide-box {
+            position: relative;
+            width: 60%;
+            max-width: 500px;
+            aspect-ratio: 1/1;
+            margin: 48px auto;
+        }
+        .slide-box li {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            animation: fade 15s infinite;
+
+        }
+        .slide-box li:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .slide-box li:nth-child(2) {
+            animation-delay: 5s;
+        }
+        .slide-box li:nth-child(3) {
+            animation-delay: 10s;
+        }
+        .slide-box img {
+            width: 100%;
+        }
+        @keyframes fade {
+            0% {opacity: 0;}
+            10% {opacity: 1;}
+            40% {opacity: 1;}
+            50% {opacity: 0;}
+            100% {opacity: 0;}
+        }

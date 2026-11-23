@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .grid {
+
+            list-style: none;
+            display: grid;
+            grid-gap:10px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 100px);
+            
+        }
+        .type2 {
+            grid-template-columns: 1fr 2fr 3fr;
+            grid-template-rows: 100px 200px 300px;
+        }
+        .grid li {
+            background: pink;
+        }
+        .type2 li {
+            background: skyblue;
+        }
+        .type3 li{
+            background: maroon;
+        }
+        .type3 li:nth-child(1) {
+            grid-area : a;
+            background:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOIULdylzR3o4ldzYFU6c9QtSGJXzaMDDq3EbSqNiLEIsCOZnh4JFafRt83i9OAZt8876KGnhATSAQoMxWBwsN_B_T69cGN_0A_5cW-tlTsg&s=10) no-repeat;
+        }
+        .type3 li:nth-child(2) {
+            grid-area : b;
+            background:url(https://i.pinimg.com/736x/c0/d3/1d/c0d31d5455ac1cc253abcba76a79b9f7.jpg) no-repeat;
+        }
+        .type3 li:nth-child(3) {
+            grid-area : c;
+            background:url(https://i.pinimg.com/1200x/ee/46/ed/ee46ed6fde18d7e57dfa89177c62bfd6.jpg) no-repeat;
+        }
+          .type3 li:nth-child(4) {
+            grid-area : d;
+            background:url(https://i.pinimg.com/1200x/12/07/66/120766aa45276b2f44f2963aee06eacc.jpg) no-repeat;
+          }
+        .type3{
+             list-style: none;
+            display: grid;
+            grid-gap:10px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 100px);
+            
+            grid-template-areas:
+            'a a b'
+            'a a b'
+            'c c d';
+        }
+        
+    </style>
+</head>
+<body>
+    <ul class="grid">
+        <li>1번</li>
+        <li>2번</li>
+        <li>3번</li>
+        <li>4번</li>
+        <li>5번</li>
+        <li>6번</li>
+        <li>7번</li>
+        <li>8번</li>
+        <li>9번</li>
+    </ul>
+
+     <ul class="grid type2">
+        <li>1번</li>
+        <li>2번</li>
+        <li>3번</li>
+        <li>4번</li>
+        <li>5번</li>
+        <li>6번</li>
+        <li>7번</li>
+        <li>8번</li>
+        <li>9번</li>
+
+    </ul>
+    <ul class="grid type3">
+        <li>1번</li>
+        <li>2번</li>
+        <li>3번</li>
+        <li>4번</li>
+       
+</body>
+</html>

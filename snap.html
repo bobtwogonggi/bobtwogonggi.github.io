@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        nav {
+            position:fixed;
+            right: 30px;
+        }
+        #container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+
+        }
+        section{
+            height: 100vh;
+            scroll-snap-align: start;
+        
+        }
+        #sec1 {
+            background: pink;
+
+        }
+        #sec2 {
+            background: skyblue;
+        }
+        #sec3 {
+            background: purple;
+        }
+    </style>
+</head>
+
+
+<body>
+    <div id="wrap">
+        <nav>
+            <a href="#sec1">1980s</a>
+            <a href="#sec2">1990s</a>
+            <a href="#sec3">2000s</a>
+        </nav>
+        <div id="container">
+            <section id="sec1">1번</section>
+            <section id="sec2">2번</section>
+            <section id="sec3">3번</section>
+        </div>
+
+    </div>
+</body>
+
+</html>

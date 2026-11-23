@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="ham.css">
+</head>
+
+<body>
+    <div id="wrap">
+        <header>
+            <input type="checkbox" id="navToggle">
+            <h1><a href="#">햄 템플릿</a></h1>
+            <label for="navToggle" class="hamburger">🍔</label>
+            <nav class="side-nav">
+
+                <ul>
+                    <li><a href="#">ARCHIVE</a></li>
+                    <li><a href="#">PEOPLE</a></li>
+                    <li><a href="#">REGION</a></li>
+                    <li><a href="#">ABOUT</a></li>
+                </ul>
+                <label for="navToggle" class="btn-close">x</label>
+
+            </nav>
+
+        </header>
+        <main>
+
+            <!--video box start-->
+            <div class="video-box">
+
+                <video autoplay loop muted playsinline>
+                    <source src="class11_img/trees.mp4" type="video/mp4">
+                    <p>브라우저 뭐시기</p>
+                </video>
+            </div>
+            <!--video box end-->
+            <!--portfolio box start-->
+            <div class="portfolio-box">
+                <ul class="photo-list">
+                    <li><a href="#modal1"><img src="class11_img/img_photo_1.jpg"></a></li>
+                    <li><a href="#modal2"><img src="class11_img/img_photo_2.jpg"></a></li>
+                    <li><a href="#modal3"><img src="class11_img/img_photo_3.jpg"></a></li>
+                </ul>
+                <div id="modal1" class="modal">
+                    <div class="modal-content">
+                        <a href="#" class="close-btn">&times;</a>
+                        <img src="class11_img/img_photo_1.jpg">
+                    </div>
+                </div>
+
+                <div id="modal2" class="modal">
+                    <div class="modal-content">
+                        <a href="#" class="close-btn">&times;</a>
+                        <img src="class11_img/img_photo_2.jpg">
+                    </div>
+
+                </div>
+                <div id="modal3" class="modal">
+                    <div class="modal-content">
+                        <a href="#" class="close-btn">&times;</a>
+                        <img src="class11_img/img_photo_3.jpg">
+                    </div>
+
+                </div>
+
+
+            </div>
+            <!--portfolio box end-->
+            <!--slide box start-->
+            <div class="slide-box">
+                <ul>
+                    <li><img src="class11_img/img_photo_1.jpg"></li>
+                    <li><img src="class11_img/img_photo_2.jpg"></li>
+                    <li><img src="class11_img/img_photo_3.jpg"></li>
+                </ul>
+            </div>
+            <!--slide box end-->
+
+
+        </main>
+    </div>
+</body>
+
+</html>
