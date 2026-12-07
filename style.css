@@ -1,6 +1,5 @@
 @charset "UTF-8";
 
-
 * {
     margin: 0;
     padding: 0;
@@ -14,140 +13,778 @@ ul {
 a {
     display: block;
     text-decoration: none;
-    color: #000;
+    color: #fff;
+}
+
+body {
+    background: #111;
+    color: #fff;
+    font-family: Arial, "Malgun Gothic", sans-serif;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky;
+    position: absolute;
     top: 0;
     width: 100%;
-    height: 70px;
-    padding: 0 24px;
-    background: rgba(255, 255, 255, .5);
+    height: 100px;
+    padding: 0 5%;
     z-index: 10;
-
 }
 
-.hamburger {
-    font-size: 35px;
+header h1 {
+    font-size: 24px;
+    font-weight: 900;
 }
 
-.side-nav {
-    width: 40%;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    left: 100%;
-    background: #fff;
+.side-nav ul {
+    display: flex;
+    gap: 55px;
 }
 
-#navToggle {
+.side-nav a {
+    font-size: 14px;
+}
+
+#navToggle,
+.hamburger,
+.btn-close {
     display: none;
 }
 
-#navToggle:checked~.side-nav {
-    transform: translateX(-100%);
+.search-mark {
+    font-size: 32px;
+    line-height: 1;
 }
 
 main {
-
     width: 100%;
-    height: calc(100vh - 70px);
-    background: pink;
-} /* video-box*/
-        .video-box {
-            width:100%;
-            max-width: 100%;
-            /*
+}
 
-            높이+ overflow hidden:원하는 높이에서 자름
-            height:200px;
-            overflow:hidden;
-            aspect-ratio: 가로세로비율 고정 >>가로 크기에 ~~
-            */
-        }
-        .video-box video{
-            width: 100%;
-            max-width: 100%;
-            object-fit: cover;
-        }
+/* hero box */
+.hero-box {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(to right, rgba(0, 0, 0, .75), transparent 65%),
+                url("images/hero-gukbap.jpg") center / cover no-repeat;
+}
 
-        /* porfolio-box */
-        .portfolio-box {
-            width:100%;
-        }
-        .portfolio-box .photo-list{
-            display: flex;
-            cursor: pointer;
-        }
-        .modal {
-            display: none;
-            justify-content: center;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgb(0, 0, 0, .8)
-        }
-        .modal:target{
-            display: flex;
-        }
-        .modal-content {
-            position: relative;
-            padding: 40px;
-            background: #fff;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .modal:target .modal-content:hover {
-            transform: scale(1.02);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        .close-btn{
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 22px;
-            font-weight: bold;
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+}
 
-        }
-        /* slide-box */
+.hero-content h2 {
+    font-size: 140px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 5px;
+}
 
-        .slide-box {
-            position: relative;
-            width: 60%;
-            max-width: 500px;
-            aspect-ratio: 1/1;
-            margin: 48px auto;
-        }
-        .slide-box li {
-            position: absolute;
-            top: 0;
-            left: 0;
-            opacity: 0;
-            animation: fade 15s infinite;
+.hero-subtitle {
+    margin-top: 28px;
+    font-size: 26px;
+}
 
-        }
-        .slide-box li:nth-child(1) {
-            animation-delay: 0s;
-        }
-        .slide-box li:nth-child(2) {
-            animation-delay: 5s;
-        }
-        .slide-box li:nth-child(3) {
-            animation-delay: 10s;
-        }
-        .slide-box img {
-            width: 100%;
-        }
-        @keyframes fade {
-            0% {opacity: 0;}
-            10% {opacity: 1;}
-            40% {opacity: 1;}
-            50% {opacity: 0;}
-            100% {opacity: 0;}
-        }
+.hero-description {
+    margin-top: 22px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    right: 5%;
+    bottom: 35px;
+    left: 5%;
+    font-size: 13px;
+}
+
+/* introduction box */
+.intro-box {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 100px 5%;
+    background: #111;
+}
+
+.intro-text,
+.intro-photo {
+    width: 50%;
+}
+
+.intro-label {
+    margin-bottom: 16px;
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.intro-box h3 {
+    margin-bottom: 24px;
+    font-size: 32px;
+}
+
+.intro-box p {
+    line-height: 1.7;
+}
+
+.intro-photo img {
+    display: block;
+    width: 100%;
+}
+
+.photo-credit {
+    margin-top: 12px;
+    color: #aaa;
+    font-size: 11px;
+}
+
+.photo-credit a {
+    display: inline;
+    color: #aaa;
+    text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+    .hero-content h2 {
+        font-size: 100px;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        height: 80px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .hamburger {
+        display: block;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    .search-mark {
+        display: none;
+    }
+
+    .side-nav {
+        position: fixed;
+        top: 0;
+        left: 100%;
+        width: 75%;
+        height: 100vh;
+        padding: 80px 30px;
+        background: #fff;
+    }
+
+    #navToggle:checked ~ .side-nav {
+        transform: translateX(-100%);
+    }
+
+    .side-nav ul {
+        display: block;
+    }
+
+    .side-nav li {
+        margin-bottom: 25px;
+    }
+
+    .side-nav a {
+        color: #111;
+        font-size: 18px;
+    }
+
+    .btn-close {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        color: #111;
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    .hero-box {
+        min-height: 700px;
+        background-position: 60% center;
+    }
+
+    .hero-content h2 {
+        font-size: 60px;
+        letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+        font-size: 21px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .intro-box {
+        display: block;
+        padding: 70px 5%;
+    }
+
+    .intro-text,
+    .intro-photo {
+        width: 100%;
+    }
+
+    .intro-photo {
+        margin-top: 30px;
+    }
+}
+
+
+/* archive box */
+.intro-text h2 {
+    margin-bottom: 24px;
+    font-size: 54px;
+    line-height: 1.15;
+}
+
+.intro-text > p {
+    max-width: 530px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #fff;
+}
+
+.intro-photo img {
+    height: 470px;
+    object-fit: cover;
+}
+
+.photo-note {
+    margin-top: 10px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* region box */
+.region-box {
+    padding: 110px 5% 130px;
+    background: #1d1d1d;
+}
+
+.section-label {
+    margin-bottom: 20px;
+    color: #999;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.region-box h2,
+.people-text h2 {
+    font-size: 54px;
+    line-height: 1.15;
+}
+
+.section-description {
+    margin-top: 20px;
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.region-list {
+    display: flex;
+    gap: 22px;
+    margin-top: 55px;
+}
+
+.region-card {
+    width: calc((100% - 44px) / 3);
+}
+
+.region-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 360px;
+    background: #303030;
+}
+
+.region-photo span {
+    color: #777;
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.busan-photo {
+    background: linear-gradient(135deg, #424242, #202020);
+}
+
+.jeonju-photo {
+    background: linear-gradient(135deg, #555, #252525);
+}
+
+.daegu-photo {
+    background: linear-gradient(135deg, #383838, #171717);
+}
+
+.region-number {
+    margin-top: 23px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.region-card h3 {
+    margin: 8px 0 12px;
+    font-size: 28px;
+}
+
+.region-card > p:last-child {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+/* people box */
+.people-box {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+    padding: 110px 5%;
+    background: #101010;
+}
+
+.people-photo {
+    width: 55%;
+}
+
+.people-photo img {
+    display: block;
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.people-text {
+    width: 45%;
+}
+
+.people-text > p:last-child {
+    margin-top: 25px;
+    color: #bbb;
+    line-height: 1.7;
+}
+
+/* about box */
+.about-box {
+    padding: 130px 5%;
+    color: #111;
+    text-align: center;
+    background: #e7e4dd;
+}
+
+.about-box .section-label {
+    color: #666;
+}
+
+.about-box h2 {
+    margin-bottom: 28px;
+    font-size: 70px;
+}
+
+.about-box > p:nth-child(3) {
+    line-height: 1.8;
+}
+
+.about-box a {
+    display: inline-block;
+    margin-top: 35px;
+    padding-bottom: 5px;
+    color: #111;
+    border-bottom: 1px solid #111;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 5%;
+    color: #888;
+    font-size: 12px;
+    background: #111;
+}
+
+@media (max-width: 1000px) {
+    .intro-text h2,
+    .region-box h2,
+    .people-text h2 {
+        font-size: 42px;
+    }
+
+    .people-box {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 700px) {
+    .intro-text h2,
+    .region-box h2,
+    .people-text h2 {
+        font-size: 36px;
+    }
+
+    .intro-photo img {
+        height: 300px;
+    }
+
+    .region-box {
+        padding: 75px 5%;
+    }
+
+    .region-list {
+        display: block;
+        margin-top: 35px;
+    }
+
+    .region-card {
+        width: 100%;
+        margin-bottom: 45px;
+    }
+
+    .region-photo {
+        height: 280px;
+    }
+
+    .people-box {
+        display: block;
+        padding: 75px 5%;
+    }
+
+    .people-photo,
+    .people-text {
+        width: 100%;
+    }
+
+    .people-photo img {
+        height: 280px;
+    }
+
+    .people-text {
+        margin-top: 35px;
+    }
+
+    .about-box {
+        padding: 90px 5%;
+    }
+
+    .about-box h2 {
+        font-size: 42px;
+    }
+
+    footer {
+        display: block;
+    }
+
+    footer p + p {
+        margin-top: 10px;
+    }
+}
+
+
+/* snap: class11/snap.html 예제와 같은 방식 */
+body {
+    overflow: hidden;
+}
+
+#wrap {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+header {
+    position: fixed;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .85), transparent);
+}
+
+main > .hero-box,
+main > section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+}
+
+footer {
+    scroll-snap-align: end;
+}
+
+
+/* region carousel: 기존 세 카드에 두 지역을 더해 가로로 넘깁니다. */
+.region-list {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+}
+
+.region-card {
+    min-width: calc((100% - 44px) / 3);
+    scroll-snap-align: start;
+}
+
+.suncheon-photo {
+    background: linear-gradient(135deg, #4b4b4b, #242424);
+}
+
+.naju-photo {
+    background: linear-gradient(135deg, #484848, #202020);
+}
+
+.region-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.region-pages {
+    display: flex;
+    gap: 16px;
+}
+
+.region-pages a {
+    color: #aaa;
+}
+
+.region-pages a:hover,
+.region-pages a:focus {
+    color: #fff;
+}
+
+@media (max-width: 700px) {
+    .region-list {
+        display: flex;
+    }
+
+    .region-card {
+        width: 82%;
+        min-width: 82%;
+        margin-bottom: 0;
+    }
+
+    .region-controls {
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* header logo: 글자만 남기고 박스 장식을 없앱니다. */
+header {
+    background: transparent;
+}
+
+header h1 {
+    font-family: Impact, "Arial Black", "Malgun Gothic", sans-serif;
+    font-size: 28px;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+header h1 a {
+    display: inline;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+/* hero images: 라디오 버튼으로 네 장 중 한 장을 보여 줍니다. */
+.hero-box {
+    overflow: hidden;
+    background: none;
+}
+
+.hero-box > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.hero-slides,
+.hero-slide,
+.hero-slides::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.hero-slide {
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity .5s;
+}
+
+.hero-slide-1 {
+    background-image: url("images/hero-gukbap.jpg");
+}
+
+.hero-slide-2 {
+    background-image: url("images/cook-hands.jpg");
+}
+
+.hero-slide-3 {
+    background-image: url("images/night-shop.jpg");
+}
+
+.hero-slide-4 {
+    background-image: url("images/hero-kitchen-4.jpg");
+}
+
+.hero-slides::after {
+    content: "";
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent 35%),
+                linear-gradient(to right, rgba(0, 0, 0, .8), transparent 70%);
+}
+
+#hero-1:checked ~ .hero-slides .hero-slide-1,
+#hero-2:checked ~ .hero-slides .hero-slide-2,
+#hero-3:checked ~ .hero-slides .hero-slide-3,
+#hero-4:checked ~ .hero-slides .hero-slide-4 {
+    opacity: 1;
+}
+
+.hero-content,
+.hero-bottom {
+    z-index: 1;
+}
+
+.hero-switches {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.hero-switches label {
+    padding-bottom: 4px;
+    color: #bbb;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+}
+
+#hero-1:checked ~ .hero-bottom label[for="hero-1"],
+#hero-2:checked ~ .hero-bottom label[for="hero-2"],
+#hero-3:checked ~ .hero-bottom label[for="hero-3"],
+#hero-4:checked ~ .hero-bottom label[for="hero-4"] {
+    color: #fff;
+    border-bottom-color: #fff;
+}
+
+@media (max-width: 700px) {
+    header h1 {
+        font-size: 19px;
+    }
+
+    .hero-slide {
+        background-position: 60% center;
+    }
+
+    .hero-switches {
+        gap: 8px;
+    }
+}
+
+
+/* 부산 돼지국밥 사진: 평소 흑백, 마우스를 올리면 컬러 */
+.busan-photo {
+    background: url("images/busan-pork-gukbap.png") center / cover no-repeat;
+    filter: grayscale(100%);
+    transition: filter .4s;
+}
+
+.region-card:hover .busan-photo {
+    filter: grayscale(0);
+}
+
+.busan-photo span {
+    display: none;
+}
+
+/* 마우스 호버가 없는 휴대폰에서는 컬러 사진을 보여 줍니다. */
+@media (hover: none) {
+    .busan-photo {
+        filter: grayscale(0);
+    }
+}
+
+
+/* 사진 모서리를 살짝 둥글게 만듭니다. */
+.region-photo,
+.intro-photo img,
+.people-photo img {
+    border-radius: 8px;
+}
+
+.region-photo {
+    overflow: hidden;
+}
+
+
+/* 전주 콩나물국밥 사진: 부산 카드와 같은 흑백 효과 */
+.jeonju-photo {
+    background: url("images/jeonju-bean-sprout-gukbap.png") center / cover no-repeat;
+    filter: grayscale(100%);
+    transition: filter .4s;
+}
+
+.region-card:hover .jeonju-photo {
+    filter: grayscale(0);
+}
+
+.jeonju-photo span {
+    display: none;
+}
+
+@media (hover: none) {
+    .jeonju-photo {
+        filter: grayscale(0);
+    }
+}
+
+
+/* 대구 따로국밥 사진: 평소 흑백, 호버하면 컬러 */
+.daegu-photo {
+    background: url("images/daegu-ttaro-gukbap.png") center / cover no-repeat;
+    filter: grayscale(100%);
+    transition: filter .4s;
+}
+
+.region-card:hover .daegu-photo {
+    filter: grayscale(0);
+}
+
+.daegu-photo span {
+    display: none;
+}
+
+@media (hover: none) {
+    .daegu-photo {
+        filter: grayscale(0);
+    }
+}

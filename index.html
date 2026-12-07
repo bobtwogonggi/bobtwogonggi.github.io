@@ -1,88 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="ham.css">
+    <title>국밥도 힙합이다.</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <div id="wrap">
         <header>
             <input type="checkbox" id="navToggle">
-            <h1><a href="#">햄 템플릿</a></h1>
-            <label for="navToggle" class="hamburger">🍔</label>
+            <h1><a href="#">국밥도 힙합이다.</a></h1>
+            <label for="navToggle" class="hamburger">☰</label>
             <nav class="side-nav">
-
                 <ul>
-                    <li><a href="#">ARCHIVE</a></li>
-                    <li><a href="#">PEOPLE</a></li>
-                    <li><a href="#">REGION</a></li>
-                    <li><a href="#">ABOUT</a></li>
+                    <li><a href="#archive">ARCHIVE</a></li>
+                    <li><a href="#region">REGION</a></li>
+                    <li><a href="#people">PEOPLE</a></li>
+                    <li><a href="#about">ABOUT</a></li>
                 </ul>
-                <label for="navToggle" class="btn-close">x</label>
-
+                <label for="navToggle" class="btn-close">×</label>
             </nav>
-
+            <span class="search-mark">⌕</span>
         </header>
+
         <main>
-
-            <!--video box start-->
-            <div class="video-box">
-
-                <video autoplay loop muted playsinline>
-                    <source src="class11_img/trees.mp4" type="video/mp4">
-                    <p>브라우저 뭐시기</p>
-                </video>
+            <!-- hero box start -->
+            <div class="hero-box">
+                <input type="radio" name="hero-image" id="hero-1" aria-label="첫 번째 히어로 이미지" checked>
+                <input type="radio" name="hero-image" id="hero-2" aria-label="두 번째 히어로 이미지">
+                <input type="radio" name="hero-image" id="hero-3" aria-label="세 번째 히어로 이미지">
+                <input type="radio" name="hero-image" id="hero-4" aria-label="네 번째 히어로 이미지">
+                <div class="hero-slides">
+                    <div class="hero-slide hero-slide-1" role="img" aria-label="국밥집에서 국물을 끓이는 사람"></div>
+                    <div class="hero-slide hero-slide-2" role="img" aria-label="큰 솥에서 국물을 뜨는 손"></div>
+                    <div class="hero-slide hero-slide-3" role="img" aria-label="밤의 국밥집을 찾는 사람들"></div>
+                    <div class="hero-slide hero-slide-4" role="img" aria-label="새벽 국밥집에서 솥뚜껑을 여는 사람"></div>
+                </div>
+                <div class="hero-content">
+                    <h2>국밥도<br>힙합이다.</h2>
+                    <p class="hero-subtitle">오랜 시간, 한 그릇.</p>
+                    <p class="hero-description">
+                        국밥은 단순한 음식이 아니라<br>
+                        사람과 지역, 시간이 쌓아 만든 문화입니다.
+                    </p>
+                </div>
+                <div class="hero-bottom">
+                    <a href="#archive">SCROLL ───</a>
+                    <div class="hero-switches" aria-label="히어로 이미지 선택">
+                        <label for="hero-1" title="첫 번째 이미지">01</label>
+                        <label for="hero-2" title="두 번째 이미지">02</label>
+                        <label for="hero-3" title="세 번째 이미지">03</label>
+                        <label for="hero-4" title="네 번째 이미지">04</label>
+                    </div>
+                </div>
             </div>
-            <!--video box end-->
-            <!--portfolio box start-->
-            <div class="portfolio-box">
-                <ul class="photo-list">
-                    <li><a href="#modal1"><img src="class11_img/img_photo_1.jpg"></a></li>
-                    <li><a href="#modal2"><img src="class11_img/img_photo_2.jpg"></a></li>
-                    <li><a href="#modal3"><img src="class11_img/img_photo_3.jpg"></a></li>
+            <!-- hero box end -->
+
+            <!-- archive box start -->
+            <section id="archive" class="intro-box">
+                <div class="intro-text">
+                    <p class="intro-label">01 / ARCHIVE</p>
+                    <h2>한 그릇 뒤에는<br>오랜 시간이 있다.</h2>
+                    <p>새벽부터 끓이는 국물, 손에 익은 움직임, 매일 같은 자리에서 만나는 사람들. 국밥의 이야기는 그 시간에서 시작됩니다.</p>
+                    <a class="text-link" href="#region">지역별 국밥 보기 ⟶</a>
+                </div>
+                <div class="intro-photo">
+                    <img src="images/cook-hands.jpg" alt="커다란 솥에서 국물을 뜨는 사람의 손">
+                    <p class="photo-note">흑백 연출 이미지</p>
+                </div>
+            </section>
+            <!-- archive box end -->
+
+            <!-- region box start -->
+            <section id="region" class="region-box">
+                <p class="section-label">02 / REGION</p>
+                <h2>지역마다 다른 한 그릇.</h2>
+                <p class="section-description">같은 국밥이라는 이름 아래, 도시마다 다른 재료와 맛이 쌓였습니다.</p>
+                <ul class="region-list" tabindex="0" aria-label="지역별 국밥 가로 목록">
+                    <li class="region-card" id="region-1">
+                        <div class="region-photo busan-photo"><span>BUSAN</span></div>
+                        <p class="region-number">01 / 부산</p>
+                        <h3>돼지국밥</h3>
+                        <p>돼지 육수와 고기, 부추가 어우러진 부산의 한 그릇.</p>
+                    </li>
+                    <li class="region-card" id="region-2">
+                        <div class="region-photo jeonju-photo"><span>JEONJU</span></div>
+                        <p class="region-number">02 / 전주</p>
+                        <h3>콩나물국밥</h3>
+                        <p>시원한 국물과 아삭한 콩나물이 중심인 한 그릇.</p>
+                    </li>
+                    <li class="region-card" id="region-3">
+                        <div class="region-photo daegu-photo"><span>DAEGU</span></div>
+                        <p class="region-number">03 / 대구</p>
+                        <h3>따로국밥</h3>
+                        <p>밥과 국을 따로 내어 먹는 대구의 한 그릇.</p>
+                    </li>
+                    <li class="region-card" id="region-4">
+                        <div class="region-photo suncheon-photo"><span>SUNCHEON</span></div>
+                        <p class="region-number">04 / 순천</p>
+                        <h3>웃장국밥</h3>
+                        <p>웃장 골목에서 이어진 푸짐한 시장 국밥.</p>
+                    </li>
+                    <li class="region-card" id="region-5">
+                        <div class="region-photo naju-photo"><span>NAJU</span></div>
+                        <p class="region-number">05 / 나주</p>
+                        <h3>나주곰탕</h3>
+                        <p>맑은 소고기 국물에 밥을 말아 먹는 나주의 한 그릇.</p>
+                    </li>
                 </ul>
-                <div id="modal1" class="modal">
-                    <div class="modal-content">
-                        <a href="#" class="close-btn">&times;</a>
-                        <img src="class11_img/img_photo_1.jpg">
+                <div class="region-controls">
+                    <span>좌우로 넘겨 보기 ↔</span>
+                    <div class="region-pages" aria-label="지역별 국밥 선택">
+                        <a href="#region-1" aria-label="부산 국밥 보기">01</a>
+                        <a href="#region-2" aria-label="전주 국밥 보기">02</a>
+                        <a href="#region-3" aria-label="대구 국밥 보기">03</a>
+                        <a href="#region-4" aria-label="순천 국밥 보기">04</a>
+                        <a href="#region-5" aria-label="나주곰탕 보기">05</a>
                     </div>
                 </div>
+            </section>
+            <!-- region box end -->
 
-                <div id="modal2" class="modal">
-                    <div class="modal-content">
-                        <a href="#" class="close-btn">&times;</a>
-                        <img src="class11_img/img_photo_2.jpg">
-                    </div>
-
+            <!-- people box start -->
+            <section id="people" class="people-box">
+                <div class="people-photo">
+                    <img src="images/night-shop.jpg" alt="밤의 작은 국밥집으로 들어가는 사람들">
                 </div>
-                <div id="modal3" class="modal">
-                    <div class="modal-content">
-                        <a href="#" class="close-btn">&times;</a>
-                        <img src="class11_img/img_photo_3.jpg">
-                    </div>
-
+                <div class="people-text">
+                    <p class="section-label">03 / PEOPLE</p>
+                    <h2>한 그릇을<br>지키는 사람들.</h2>
+                    <p>늦은 밤에도 불을 밝히는 가게와 그곳을 찾는 사람들. 국밥은 매일의 식탁에서 이어집니다.</p>
                 </div>
+            </section>
+            <!-- people box end -->
 
-
-            </div>
-            <!--portfolio box end-->
-            <!--slide box start-->
-            <div class="slide-box">
-                <ul>
-                    <li><img src="class11_img/img_photo_1.jpg"></li>
-                    <li><img src="class11_img/img_photo_2.jpg"></li>
-                    <li><img src="class11_img/img_photo_3.jpg"></li>
-                </ul>
-            </div>
-            <!--slide box end-->
-
-
+            <!-- about box start -->
+            <section id="about" class="about-box">
+                <p class="section-label">04 / ABOUT</p>
+                <h2>국밥도 힙합이다.</h2>
+                <p>오래된 한 그릇을 새로운 시선으로 기록합니다.<br>지역과 사람, 그리고 국밥의 이야기를 이곳에 모읍니다.</p>
+                <a href="#">맨 위로 ↑</a>
+            </section>
+            <!-- about box end -->
         </main>
+
+        <footer>
+            <p>국밥도 힙합이다. © 2026</p>
+            <p>인물과 공간 사진은 AI로 제작한 연출 이미지입니다.</p>
+        </footer>
     </div>
 </body>
-
 </html>
