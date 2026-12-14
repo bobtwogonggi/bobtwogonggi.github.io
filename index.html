@@ -6,17 +6,17 @@
     <title>국밥도 힙합이다.</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home-page">
     <div id="wrap">
         <header>
             <input type="checkbox" id="navToggle">
-            <h1><a href="#">국밥도 힙합이다.</a></h1>
+            <h1><a href="#top" aria-label="국밥도 힙합이다. 맨 위로">국힙</a></h1>
             <label for="navToggle" class="hamburger">☰</label>
             <nav class="side-nav">
                 <ul>
                     <li><a href="#archive">ARCHIVE</a></li>
-                    <li><a href="#region">REGION</a></li>
-                    <li><a href="#people">PEOPLE</a></li>
+                    <li><a href="people.html">PEOPLE</a></li>
+                    <li><a href="region.html">REGION</a></li>
                     <li><a href="#about">ABOUT</a></li>
                 </ul>
                 <label for="navToggle" class="btn-close">×</label>
@@ -26,8 +26,9 @@
 
         <main>
             <!-- hero box start -->
-            <div class="hero-box">
-                <input type="radio" name="hero-image" id="hero-1" aria-label="첫 번째 히어로 이미지" checked>
+            <div class="hero-box" id="top">
+                <input type="radio" name="hero-image" id="hero-auto" aria-label="히어로 이미지 자동 전환" checked>
+                <input type="radio" name="hero-image" id="hero-1" aria-label="첫 번째 히어로 이미지">
                 <input type="radio" name="hero-image" id="hero-2" aria-label="두 번째 히어로 이미지">
                 <input type="radio" name="hero-image" id="hero-3" aria-label="세 번째 히어로 이미지">
                 <input type="radio" name="hero-image" id="hero-4" aria-label="네 번째 히어로 이미지">
@@ -46,8 +47,8 @@
                     </p>
                 </div>
                 <div class="hero-bottom">
-                    <a href="#archive">SCROLL ───</a>
-                    <div class="hero-switches" aria-label="히어로 이미지 선택">
+                    <div class="hero-switches" role="group" aria-label="히어로 이미지 선택">
+                        <label for="hero-auto" title="자동 전환">AUTO</label>
                         <label for="hero-1" title="첫 번째 이미지">01</label>
                         <label for="hero-2" title="두 번째 이미지">02</label>
                         <label for="hero-3" title="세 번째 이미지">03</label>
@@ -57,70 +58,28 @@
             </div>
             <!-- hero box end -->
 
+            <!-- hero와 archive 사이의 타이포 구간 -->
+            <div class="bridge-box">
+                <p class="bridge-text">국물은 깊게, 태도는 뜨겁게.</p>
+            </div>
+
             <!-- archive box start -->
             <section id="archive" class="intro-box">
                 <div class="intro-text">
                     <p class="intro-label">01 / ARCHIVE</p>
                     <h2>한 그릇 뒤에는<br>오랜 시간이 있다.</h2>
                     <p>새벽부터 끓이는 국물, 손에 익은 움직임, 매일 같은 자리에서 만나는 사람들. 국밥의 이야기는 그 시간에서 시작됩니다.</p>
-                    <a class="text-link" href="#region">지역별 국밥 보기 ⟶</a>
+                    <a class="text-link" href="#people">사람들의 이야기 보기 ⟶</a>
                 </div>
                 <div class="intro-photo">
-                    <img src="images/cook-hands.jpg" alt="커다란 솥에서 국물을 뜨는 사람의 손">
-                    <p class="photo-note">흑백 연출 이미지</p>
+                    <p class="archive-quote">오늘도<br>끓는다.</p>
+                    <img class="archive-image archive-image-1" src="images/archive-kitchen.jpg" alt="그릇과 국자, 김이 오르는 국밥집 주방">
+                    <img class="archive-image archive-image-2" src="images/archive-gukbap-shop.png" alt="국밥집에서 손님을 맞으며 웃는 사람들">
+                    <img class="archive-image archive-image-3" src="images/cook-hands.jpg" alt="큰 솥에서 국물을 뜨는 손">
+                    <img class="archive-image archive-image-4" src="images/archive-hands.jpg" alt="국밥 한 그릇을 내놓는 조리사의 손과 그릇">
                 </div>
             </section>
             <!-- archive box end -->
-
-            <!-- region box start -->
-            <section id="region" class="region-box">
-                <p class="section-label">02 / REGION</p>
-                <h2>지역마다 다른 한 그릇.</h2>
-                <p class="section-description">같은 국밥이라는 이름 아래, 도시마다 다른 재료와 맛이 쌓였습니다.</p>
-                <ul class="region-list" tabindex="0" aria-label="지역별 국밥 가로 목록">
-                    <li class="region-card" id="region-1">
-                        <div class="region-photo busan-photo"><span>BUSAN</span></div>
-                        <p class="region-number">01 / 부산</p>
-                        <h3>돼지국밥</h3>
-                        <p>돼지 육수와 고기, 부추가 어우러진 부산의 한 그릇.</p>
-                    </li>
-                    <li class="region-card" id="region-2">
-                        <div class="region-photo jeonju-photo"><span>JEONJU</span></div>
-                        <p class="region-number">02 / 전주</p>
-                        <h3>콩나물국밥</h3>
-                        <p>시원한 국물과 아삭한 콩나물이 중심인 한 그릇.</p>
-                    </li>
-                    <li class="region-card" id="region-3">
-                        <div class="region-photo daegu-photo"><span>DAEGU</span></div>
-                        <p class="region-number">03 / 대구</p>
-                        <h3>따로국밥</h3>
-                        <p>밥과 국을 따로 내어 먹는 대구의 한 그릇.</p>
-                    </li>
-                    <li class="region-card" id="region-4">
-                        <div class="region-photo suncheon-photo"><span>SUNCHEON</span></div>
-                        <p class="region-number">04 / 순천</p>
-                        <h3>웃장국밥</h3>
-                        <p>웃장 골목에서 이어진 푸짐한 시장 국밥.</p>
-                    </li>
-                    <li class="region-card" id="region-5">
-                        <div class="region-photo naju-photo"><span>NAJU</span></div>
-                        <p class="region-number">05 / 나주</p>
-                        <h3>나주곰탕</h3>
-                        <p>맑은 소고기 국물에 밥을 말아 먹는 나주의 한 그릇.</p>
-                    </li>
-                </ul>
-                <div class="region-controls">
-                    <span>좌우로 넘겨 보기 ↔</span>
-                    <div class="region-pages" aria-label="지역별 국밥 선택">
-                        <a href="#region-1" aria-label="부산 국밥 보기">01</a>
-                        <a href="#region-2" aria-label="전주 국밥 보기">02</a>
-                        <a href="#region-3" aria-label="대구 국밥 보기">03</a>
-                        <a href="#region-4" aria-label="순천 국밥 보기">04</a>
-                        <a href="#region-5" aria-label="나주곰탕 보기">05</a>
-                    </div>
-                </div>
-            </section>
-            <!-- region box end -->
 
             <!-- people box start -->
             <section id="people" class="people-box">
@@ -128,26 +87,161 @@
                     <img src="images/night-shop.jpg" alt="밤의 작은 국밥집으로 들어가는 사람들">
                 </div>
                 <div class="people-text">
-                    <p class="section-label">03 / PEOPLE</p>
+                    <p class="section-label">02 / PEOPLE</p>
                     <h2>한 그릇을<br>지키는 사람들.</h2>
-                    <p>늦은 밤에도 불을 밝히는 가게와 그곳을 찾는 사람들. 국밥은 매일의 식탁에서 이어집니다.</p>
+                    <p>늦은 밤에도 불을 밝히는 가게와 그곳을 찾는 사람들. 국밥은 매일의 식탁에서 이어집니다.<br><a class="text-link" href="people.html">사람들의 이야기 보기 ⟶</a></p>
                 </div>
             </section>
             <!-- people box end -->
 
+            <!-- region box start -->
+            <section id="region" class="region-box">
+                <p class="section-label">03 / REGION</p>
+                <h2>지역마다 다른 한 그릇.</h2>
+                <p class="section-description">왜 이 동네의 국밥이 되었을까. 사진을 눌러 여덟 지역의 이야기를 읽어보세요.</p>
+                <a class="text-link" href="region.html">팔도 국밥 자세히 보기 ⟶</a>
+                <ul class="region-list" tabindex="0" aria-label="팔도 국밥 가로 목록">
+                    <li class="region-card" id="region-1">
+                        <!-- 사진과 제목을 누르면 이 지역의 설명으로 이동합니다. -->
+                        <a class="region-card-entry" href="region.html#dish-01">
+                            <div class="region-photo anseong-photo"><span>ANSEONG</span></div>
+                            <p class="region-number">01 / 경기 · 안성</p>
+                            <h3>장터국밥</h3>
+                        </a>
+                        <p>길과 우시장이 만난 안성, 장꾼들의 허기를 채운 한 그릇. <a class="region-card-link" href="region.html#dish-01">이 지역의 배경 읽기 ↗</a></p>
+                    </li>
+                    <li class="region-card" id="region-2">
+                        <!-- 사진과 제목을 누르면 이 지역의 설명으로 이동합니다. -->
+                        <a class="region-card-entry" href="region.html#dish-02">
+                            <div class="region-photo inje-photo"><span>INJE</span></div>
+                            <p class="region-number">02 / 강원 · 인제</p>
+                            <h3>황태국밥</h3>
+                        </a>
+                        <p>명태를 황태로 바꾼 용대리의 겨울, 산지에서 끓이는 국밥. <a class="region-card-link" href="region.html#dish-02">이 지역의 배경 읽기 ↗</a></p>
+                    </li>
+                    <li class="region-card" id="region-3">
+                        <!-- 사진과 제목을 누르면 이 지역의 설명으로 이동합니다. -->
+                        <a class="region-card-entry" href="region.html#dish-03">
+                            <div class="region-photo goesan-photo"><span>GOESAN</span></div>
+                            <p class="region-number">03 / 충북 · 괴산</p>
+                            <h3>올갱이국밥</h3>
+                        </a>
+                        <p>괴산의 강줄기에서 건진 올갱이가 구수한 국물이 되기까지. <a class="region-card-link" href="region.html#dish-03">이 지역의 배경 읽기 ↗</a></p>
+                    </li>
+                    <li class="region-card" id="region-4">
+                        <!-- 사진과 제목을 누르면 이 지역의 설명으로 이동합니다. -->
+                        <a class="region-card-entry" href="region.html#dish-04">
+                            <div class="region-photo cheonan-photo"><span>CHEONAN</span></div>
+                            <p class="region-number">04 / 충남 · 천안</p>
+                            <h3>병천순대국밥</h3>
+                        </a>
+                        <p>아우내장을 오가던 길손과 지역의 식재료가 만난 순대국밥. <a class="region-card-link" href="region.html#dish-04">이 지역의 배경 읽기 ↗</a></p>
+                    </li>
+                    <li class="region-card" id="region-5">
+                        <!-- 사진과 제목을 누르면 이 지역의 설명으로 이동합니다. -->
+                        <a class="region-card-entry" href="region.html#dish-05">
+                            <div class="region-photo jeonju-photo"><span>JEONJU</span></div>
+                            <p class="region-number">05 / 전북 · 전주</p>
+                            <h3>콩나물국밥</h3>
+                        </a>
+                        <p>해 뜨기 전 남문밖 장터, 일찍 움직이던 사람들의 따뜻한 식사. <a class="region-card-link" href="region.html#dish-05">이 지역의 배경 읽기 ↗</a></p>
+                    </li>
+                    <li class="region-card" id="region-6">
+                        <!-- 사진과 제목을 누르면 이 지역의 설명으로 이동합니다. -->
+                        <a class="region-card-entry" href="region.html#dish-06">
+                            <div class="region-photo suncheon-photo"><span>SUNCHEON</span></div>
+                            <p class="region-number">06 / 전남 · 순천</p>
+                            <h3>웃장국밥</h3>
+                        </a>
+                        <p>돼지머리고기와 콩나물, 푸짐한 한 상으로 이어진 웃장의 맛. <a class="region-card-link" href="region.html#dish-06">이 지역의 배경 읽기 ↗</a></p>
+                    </li>
+                    <li class="region-card" id="region-7">
+                        <!-- 사진과 제목을 누르면 이 지역의 설명으로 이동합니다. -->
+                        <a class="region-card-entry" href="region.html#dish-07">
+                            <div class="region-photo yeongcheon-photo"><span>YEONGCHEON</span></div>
+                            <p class="region-number">07 / 경북 · 영천</p>
+                            <h3>소머리국밥</h3>
+                        </a>
+                        <p>큰 우시장이 있던 교통의 길목, 오래 끓여 내던 장터의 국밥. <a class="region-card-link" href="region.html#dish-07">이 지역의 배경 읽기 ↗</a></p>
+                    </li>
+                    <li class="region-card" id="region-8">
+                        <!-- 사진과 제목을 누르면 이 지역의 설명으로 이동합니다. -->
+                        <a class="region-card-entry" href="region.html#dish-08">
+                            <div class="region-photo miryang-photo"><span>MIRYANG</span></div>
+                            <p class="region-number">08 / 경남 · 밀양</p>
+                            <h3>돼지국밥</h3>
+                        </a>
+                        <p>무안 장터의 소뼈 국물부터 돼지뼈 육수까지, 밀양의 여러 맛. <a class="region-card-link" href="region.html#dish-08">이 지역의 배경 읽기 ↗</a></p>
+                    </li>
+                </ul>
+                <div class="region-controls">
+                    <span>좌우로 넘겨 보기 ↔</span>
+                    <div class="region-pages" role="group" aria-label="팔도 국밥 선택">
+                        <a href="#region-1" aria-label="경기 안성 장터국밥 보기">01</a>
+                        <a href="#region-2" aria-label="강원 인제 황태국밥 보기">02</a>
+                        <a href="#region-3" aria-label="충북 괴산 올갱이국밥 보기">03</a>
+                        <a href="#region-4" aria-label="충남 천안 병천순대국밥 보기">04</a>
+                        <a href="#region-5" aria-label="전북 전주 콩나물국밥 보기">05</a>
+                        <a href="#region-6" aria-label="전남 순천 웃장국밥 보기">06</a>
+                        <a href="#region-7" aria-label="경북 영천 소머리국밥 보기">07</a>
+                        <a href="#region-8" aria-label="경남 밀양 돼지국밥 보기">08</a>
+                    </div>
+                </div>
+            </section>
+            <!-- region box end -->
+
             <!-- about box start -->
             <section id="about" class="about-box">
-                <p class="section-label">04 / ABOUT</p>
-                <h2>국밥도 힙합이다.</h2>
-                <p>오래된 한 그릇을 새로운 시선으로 기록합니다.<br>지역과 사람, 그리고 국밥의 이야기를 이곳에 모읍니다.</p>
-                <a href="#">맨 위로 ↑</a>
+                <!-- ABOUT 첫 화면: 사이트가 국밥을 바라보는 관점 -->
+                <div class="about-cover">
+                    <div class="about-copy">
+                        <p class="section-label">04 / ABOUT</p>
+                        <h2>오래 끓인 건<br>국물만이 아니다.</h2>
+                        <p>국밥은 지역마다 다르고, 만드는 사람마다 다릅니다. 오래 지켜 온 자기 방식이 있기에 우리는 국밥도 힙합이라고 말합니다.</p>
+                    </div>
+                    <div class="about-cover-photo">
+                        <img src="images/archive-hands.jpg" alt="국밥을 담은 그릇을 두 손으로 내놓는 모습">
+                    </div>
+                </div>
+
+                <!-- ABOUT 세 장면: 자기 방식, 꾸준함, 계승 -->
+                <div class="about-points">
+                    <article class="about-point">
+                        <img src="images/jeonju-bean-sprout-gukbap.png" alt="전주의 콩나물국밥">
+                        <p class="about-point-number">01 / 자기 방식</p>
+                        <h3>동네마다 다른 맛.</h3>
+                        <p>같은 국밥도 지역마다 재료와 맛이 다릅니다. 그 차이가 각 지역의 목소리가 됩니다.</p>
+                    </article>
+                    <article class="about-point">
+                        <img src="images/lee-yangguibi-bw.jpg" alt="안일옥 2대 주인 이양귀비가 국솥 앞에서 국밥을 담는 모습">
+                        <p class="about-point-number">02 / 꾸준함</p>
+                        <h3>국솥 앞에서 쌓인 시간.</h3>
+                        <p>안일옥의 이양귀비는 오랜 세월 국솥 앞을 지켰습니다. 반복된 하루가 한 집의 방식이 되었습니다.</p>
+                        <p class="about-photo-credit">사진: 안일옥 / 출처: 중앙일보</p>
+                    </article>
+                    <article class="about-point">
+                        <img src="images/kim-jongyeol.png" alt="안일옥 3대 김종열 대표가 국솥 앞에서 국물을 살피는 모습">
+                        <p class="about-point-number">03 / 계승</p>
+                        <h3>다음 사람에게 이어지는 일.</h3>
+                        <p>3대 김종열은 다음 세대에 오래 지켜 온 밥장사 정신을 전하려 합니다.</p>
+                    </article>
+                </div>
+
+                <!-- ABOUT 마지막 문장과 다음 페이지 링크 -->
+                <div class="about-final">
+                    <strong>자기 방식으로 오래 이어 온 것.<br>우리가 보는 국밥의 힙합이다.</strong>
+                    <div class="about-links">
+                        <a href="people.html">PEOPLE 이야기 보기 ↗</a>
+                        <a href="region.html">팔도 국밥 보기 ↗</a>
+                    </div>
+                </div>
             </section>
             <!-- about box end -->
         </main>
 
         <footer>
             <p>국밥도 힙합이다. © 2026</p>
-            <p>인물과 공간 사진은 AI로 제작한 연출 이미지입니다.</p>
+            <p>일부 인물과 공간 사진은 AI로 제작한 연출 이미지입니다.</p>
         </footer>
     </div>
 </body>
